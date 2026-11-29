@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gâté – Swan21corazon &amp; Jaleb – Maison Quasar</title>
+  <meta name="description" content="Écouter Gâté de Swan21corazon &amp; Jaleb (Maison Quasar) sur Spotify, Apple Music, Deezer…" />
+  <meta name="robots" content="noindex, follow" />
+
+  <link rel="canonical" href="https://www.submithub.com/link/maison-quasar-and-swan21corazon-and-jaleb-gate-1?utm_source=youtube&utm_campaign=gate_clip" />
+  <meta http-equiv="refresh" content="1; url=https://www.submithub.com/link/maison-quasar-and-swan21corazon-and-jaleb-gate-1?utm_source=youtube&utm_campaign=gate_clip" />
+
+  <link rel="icon" type="image/png" href="../Logos/MAISON%20QUASAR%20Q%20LOGO%2001.png" />
+  <link rel="preconnect" href="https://fonts.cdnfonts.com" />
+  <link rel="stylesheet" href="../css/tokens.css?v=1" />
+  <link rel="stylesheet" href="../css/quasar.css?v=1" />
+  <style>
+    .mq-redirect { min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; }
+    .mq-redirect__msg { font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 4vw, 36px); letter-spacing: 0.8px; text-transform: uppercase; max-width: 480px; margin: 0; }
+    .mq-redirect__fallback { margin-top: 16px; font-size: 13px; color: rgba(255,255,255,0.6); }
+    .mq-redirect__fallback a { color: #fff; }
+  </style>
+
+  <script>
+    (function () {
+      var EVENT_BASE = "https://www.submithub.com/link/maison-quasar-and-swan21corazon-and-jaleb-gate-1";
+      var GA_ID = "G-6XG6Q19H4H";
+
+      // ?from= sur l'URL /gate permet de distinguer les supports
+      // (ex: /gate?from=yt-comment). Par défaut : "youtube" (description du clip).
+      var params = new URLSearchParams(window.location.search);
+      var source = (params.get("from") || "youtube").trim().toLowerCase();
+      source = source.replace(/[^a-z0-9_-]/g, "") || "youtube";
+
+      var target = EVENT_BASE + "?utm_source=" + encodeURIComponent(source) + "&utm_campaign=gate_clip";
+
+      function go() { window.location.replace(target); }
+
+      // GA4 uniquement si l'internaute a déjà accepté les cookies sur le site
+      // principal (conforme CNIL — pas de bannière sur une page de redirection).
+      var consent = null;
+      try { consent = localStorage.getItem("mq_consent_v2"); } catch (e) {}
+
+      if (consent === "accept") {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = gtag;
+        gtag("js", new Date());
+        gtag("config", GA_ID, { anonymize_ip: true });
+        gtag("event", "gate_redirect", {
+          gate_source: source,
+          transport_type: "beacon",
+          event_callback: go
+        });
+        // filet de sécurité si le callback ne se déclenche pas
+        setTimeout(go, 600);
+      } else {
+        go();
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main class="mq-redirect">
+    <p class="mq-redirect__msg">Redirection vers Gâté…</p>
+    <p class="mq-redirect__fallback">
+      Si rien ne se passe, <a href="https://www.submithub.com/link/maison-quasar-and-swan21corazon-and-jaleb-gate-1?utm_source=youtube&utm_campaign=gate_clip">cliquez ici</a>.
+    </p>
+  </main>
+</body>
+</html>
