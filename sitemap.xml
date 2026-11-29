@@ -27,6 +27,16 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://maisonquasar.fr/journal/quasar-session-7-aissa.html</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://maisonquasar.fr/journal/quasar-session-6-fcm.html</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://maisonquasar.fr/journal/quasar-session-5-ozaleji.html</loc>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>

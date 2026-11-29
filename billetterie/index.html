@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Billetterie – Maison Quasar</title>
-  <meta name="description" content="Billetterie Maison Quasar — accès direct à la billetterie de notre prochain événement." />
+  <meta name="description" content="Billetterie Maison Quasar — nos prochains événements." />
   <meta name="robots" content="noindex, follow" />
 
-  <link rel="canonical" href="https://shotgun.live/events/quasar-session-vol-2-release-party?utm_source=flyer" />
-  <meta http-equiv="refresh" content="1; url=https://shotgun.live/events/quasar-session-vol-2-release-party?utm_source=flyer" />
+  <link rel="canonical" href="https://maisonquasar.fr/#events" />
+  <meta http-equiv="refresh" content="1; url=https://maisonquasar.fr/#events" />
 
   <link rel="icon" type="image/png" href="../Logos/MAISON%20QUASAR%20Q%20LOGO%2001.png" />
   <link rel="preconnect" href="https://fonts.cdnfonts.com" />
@@ -23,7 +23,8 @@
 
   <script>
     (function () {
-      var EVENT_BASE = "https://shotgun.live/events/quasar-session-vol-2-release-party";
+      // La release party du 21/11 est passée : on renvoie vers l'agenda du site.
+      var EVENT_BASE = "https://maisonquasar.fr/";
       var GA_ID = "G-6XG6Q19H4H";
 
       // ?from= sur l'URL /billetterie permet de distinguer les supports
@@ -32,7 +33,7 @@
       var source = (params.get("from") || "flyer").trim().toLowerCase();
       source = source.replace(/[^a-z0-9_-]/g, "") || "flyer";
 
-      var target = EVENT_BASE + "?utm_source=" + encodeURIComponent(source);
+      var target = EVENT_BASE + "?from=" + encodeURIComponent(source) + "#events";
 
       function go() { window.location.replace(target); }
 
@@ -66,9 +67,9 @@
 </head>
 <body>
   <main class="mq-redirect">
-    <p class="mq-redirect__msg">Redirection vers la billetterie…</p>
+    <p class="mq-redirect__msg">Redirection vers nos prochains événements…</p>
     <p class="mq-redirect__fallback">
-      Si rien ne se passe, <a href="https://shotgun.live/events/quasar-session-vol-2-release-party?utm_source=flyer">cliquez ici</a>.
+      Si rien ne se passe, <a href="https://maisonquasar.fr/#events">cliquez ici</a>.
     </p>
   </main>
 </body>

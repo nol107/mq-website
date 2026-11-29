@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Release Party Quasar Sessions Vol.2 – Maison Quasar</title>
-  <meta name="description" content="Billetterie de la release party Quasar Sessions Vol.2 — samedi 21 novembre 2026 au ciNey, Paris 18e." />
+  <meta name="description" content="La release party Quasar Sessions Vol.2 (21 novembre 2026, le ciNey) est passée — retrouvez nos prochains événements." />
   <meta name="robots" content="noindex, follow" />
 
   <!-- Simple redirect to the Shotgun event page (the landing page is no longer
@@ -14,7 +14,8 @@
        Shotgun orders export. No tracker is loaded here. -->
   <script>
     (function () {
-      var EVENT_URL = "https://shotgun.live/events/quasar-session-vol-2-release-party";
+      // Release party passée (21/11/2026) : redirection vers l'agenda du site.
+      var EVENT_URL = "https://maisonquasar.fr/";
       var params = new URLSearchParams(window.location.search);
       function clean(v) {
         return (v || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
@@ -23,16 +24,12 @@
       // column only ever holds app/website, so the visitor's origin goes in
       // utm_source (like /billetterie). No origin -> "site-mq".
       var origin = clean(params.get("from") || params.get("utm_source")) || "site-mq";
-      var target = EVENT_URL + "?utm_source=" + encodeURIComponent(origin) + "&utm_medium=site-mq";
-      var campaign = clean(params.get("utm_campaign"));
-      if (campaign) target += "&utm_campaign=" + encodeURIComponent(campaign);
-      var fbclid = (params.get("fbclid") || "").replace(/[^A-Za-z0-9_.-]/g, "").slice(0, 500);
-      if (fbclid) target += "&fbclid=" + encodeURIComponent(fbclid);
+      var target = EVENT_URL + "?from=" + encodeURIComponent(origin) + "#events";
       window.location.replace(target);
     })();
   </script>
   <noscript>
-    <meta http-equiv="refresh" content="0; url=https://shotgun.live/events/quasar-session-vol-2-release-party?utm_source=site-mq&amp;utm_medium=noscript" />
+    <meta http-equiv="refresh" content="0; url=https://maisonquasar.fr/#events" />
   </noscript>
 
   <link rel="icon" type="image/png" href="Logos/MAISON%20QUASAR%20Q%20LOGO%2001.png" />
@@ -42,8 +39,8 @@
   </style>
 </head>
 <body>
-  <p>Redirection vers la billetterie…<br />
-    <small>Si rien ne se passe, <a href="https://shotgun.live/events/quasar-session-vol-2-release-party?utm_source=site-mq&amp;utm_medium=fallback">cliquez ici</a>.</small>
+  <p>Redirection vers nos prochains événements…<br />
+    <small>Si rien ne se passe, <a href="https://maisonquasar.fr/#events">cliquez ici</a>.</small>
   </p>
 </body>
 </html>
