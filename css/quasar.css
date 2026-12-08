@@ -1144,8 +1144,10 @@ button { font-family: inherit; }
   letter-spacing: 0.8px;
   text-transform: uppercase;
   line-height: 1;
+  margin: 0;
 }
 .mq-studio-service__desc {
+  margin: 0;
   font-size: 15px;
   line-height: 1.55;
   color: rgba(255,255,255,0.78);

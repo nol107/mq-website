@@ -61,16 +61,18 @@
         ]
       },
       {
+        "@context": "https://schema.org",
         "@type": ["RecordingStudio", "LocalBusiness"],
         "@id": "https://maisonquasar.fr/#studio",
-        "name": "Maison Quasar Studio",
+        "name": "Studio 3S",
+        "alternateName": ["Studio 3S par Maison Quasar et Percep'Sons", "3S-Studios"],
         "url": "https://maisonquasar.fr/studio.html",
         "image": [
           "https://maisonquasar.fr/photos_studio/5683aef1-3d19-446a-a6b0-485718af27f8.webp",
           "https://maisonquasar.fr/photos_studio/83e4a492-ff03-4f3c-89e8-c40bc4d4ca8e.webp",
           "https://maisonquasar.fr/photos_studio/05dd350e-1746-45c2-b68c-e4bfe28844e0.webp"
         ],
-        "description": "Studio d'enregistrement à Paris 19e. Beatmaking, prise de voix, mix, mastering et réalisation de clip vidéo — tout produit en interne.",
+        "description": "Studio 3S, par Maison Quasar et Percep'Sons : studio d'enregistrement à Paris 19e, métro Jaurès. Enregistrement, mixage, mastering, beatmaking, cabine DJ et clip vidéo.",
         "priceRange": "€€",
         "address": {
           "@type": "PostalAddress",
@@ -80,16 +82,26 @@
           "addressCountry": "FR"
         },
         "geo": { "@type": "GeoCoordinates", "latitude": 48.8836, "longitude": 2.3725 },
+        "areaServed": "Paris 19e",
         "openingHoursSpecification": [{
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-          "opens": "10:00",
-          "closes": "22:00"
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
         }],
         "makesOffer": [
+          { "@type": "Offer", "name": "Enregistrement jour, 2 h", "price": "80", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Enregistrement en studio avec ingénieur du son" }},
+          { "@type": "Offer", "name": "Enregistrement jour, 4 h", "price": "150", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Enregistrement en studio avec ingénieur du son" }},
+          { "@type": "Offer", "name": "Enregistrement jour, 8 h", "price": "300", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Enregistrement en studio avec ingénieur du son" }},
+          { "@type": "Offer", "name": "Enregistrement nuit, 2 h", "price": "120", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Enregistrement de nuit avec ingénieur du son" }},
+          { "@type": "Offer", "name": "Enregistrement nuit, 4 h", "price": "240", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Enregistrement de nuit avec ingénieur du son" }},
+          { "@type": "Offer", "name": "Enregistrement nuit, 8 h", "price": "420", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Enregistrement de nuit avec ingénieur du son" }},
+          { "@type": "Offer", "name": "Mixage vocal sur instrumentale stéréo, 5 h", "price": "150", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Mixage vocal" }},
+          { "@type": "Offer", "name": "Mixage multipistes, 10 h", "price": "300", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Mixage multipistes" }},
+          { "@type": "Offer", "name": "Mastering numérique stéréo, 2 h", "price": "60", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Mastering numérique" }},
+          { "@type": "Offer", "name": "Mastering analogique par stems, 2 h", "price": "100", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Mastering analogique" }},
+          { "@type": "Offer", "name": "Location de cabine DJ, 1 h", "price": "15", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Location de cabine DJ" }},
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Beatmaking" }},
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Enregistrement (prise de voix)" }},
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mix & Mastering" }},
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Réalisation de clip vidéo" }}
         ],
         "sameAs": ["https://3s-studios.setmore.com/"]
@@ -401,13 +413,13 @@
       <!-- Slide 01 — Studio -->
       <div class="mq-hero__slide is-active">
         <div class="bg">
-          <img src="photos_studio/83e4a492-ff03-4f3c-89e8-c40bc4d4ca8e.webp" alt="Smelling Sense Studios — cabine" />
+          <img src="photos_studio/83e4a492-ff03-4f3c-89e8-c40bc4d4ca8e.webp" alt="Studio 3S, Paris 19e — cabine d'enregistrement" />
           <div class="mq-hero__grade"></div>
         </div>
         <div class="mq-hero__inner">
-          <div class="mq-hero__eyebrow"><span>Maison Quasar · Collectif musical parisien</span></div>
-          <h1 class="mq-hero__h">Smelling Sense Studios.</h1>
-          <p class="mq-hero__sub">Une ancienne cuisine transformée en laboratoire de création sensorielle. Studio immersif et multidisciplinaire — le son, l'image et les ambiances, sur mesure.</p>
+          <div class="mq-hero__eyebrow"><span>Maison Quasar · Collectif musical · Paris 19ᵉ, Jaurès</span></div>
+          <h1 class="mq-hero__h">Studio 3S.</h1>
+          <p class="mq-hero__sub">Studio d'enregistrement à Paris 19ᵉ, métro Jaurès — enregistrement, mixage, mastering et clip, avec Percep'Sons. Une ancienne cuisine devenue laboratoire de création sensorielle.</p>
           <div class="mq-hero__ctas">
             <a class="q-btn q-btn--ghost-dark" href="a-propos.html">Le collectif</a>
             <a class="q-btn q-btn--ghost-dark" href="https://3s-studios.setmore.com/" target="_blank" rel="noopener noreferrer">Réserve le studio</a>
