@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playbook Cuisine19 – équipe Maison Quasar</title>
+  <!-- Page interne : hors menu, hors sitemap, non indexée. Pas de tracker, pas de bandeau de consentement. -->
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" type="image/png" href="Logos/MAISON%20QUASAR%20Q%20LOGO%2001.png" />
+  <link rel="preconnect" href="https://fonts.cdnfonts.com" />
+  <link rel="stylesheet" href="css/tokens.css?v=1" />
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;padding:32px;background:#000;color:#fff;font:16px/1.5 var(--font-ui);letter-spacing:.32px;-webkit-font-smoothing:antialiased}
+    main{max-width:1100px;margin:0 auto}
+    .disp{font-family:var(--font-display);font-weight:700;text-transform:uppercase}
+    .cap{font-size:12px;letter-spacing:.96px;text-transform:uppercase;color:#8a8a90}
+    .eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+    .eyebrow .st{margin-left:auto;font-weight:400;letter-spacing:.96px;color:#8a8a90}
+    .dot{width:7px;height:7px;background:#fff;border-radius:9999px;animation:q 1.6s ease-in-out infinite}
+    @keyframes q{50%{opacity:.4}}
+    .top{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap;margin:14px 0 8px}
+    input[type=text],textarea{font:inherit;color:#fff;background:transparent;border:0;border-bottom:1px solid #3a3a3f;border-radius:0;padding:8px 0;outline:0;letter-spacing:.32px}
+    input[type=text]:focus,textarea:focus{border-bottom-color:#fff}
+    ::placeholder{color:#5a5a5f}
+    textarea{resize:vertical}
+    .big{font-family:var(--font-display)!important;font-weight:700;text-transform:uppercase;font-size:clamp(36px,6vw,60px)!important;letter-spacing:1.2px;line-height:1.1;flex:1;min-width:260px}
+    button{font:700 13px/1 var(--font-ui);text-transform:uppercase;letter-spacing:1.17px;color:#fff;background:transparent;border:1px solid #fff;border-radius:32px;padding:14px 22px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,opacity .15s}
+    button:hover{background:#f0f0fa;color:#000;border-color:#f0f0fa}
+    button.f{background:#f0f0fa;color:#000;border-color:#f0f0fa}
+    button.f:hover{background:#e6e6f0}
+    button.x{border:0;padding:6px 10px;font-size:20px;opacity:.4}
+    button.x:hover{background:none;color:#fff;opacity:1}
+    .tabs{display:flex;gap:28px;border-bottom:1px solid #3a3a3f;margin:20px 0 0;overflow-x:auto}
+    button.tab{border:0;border-bottom:2px solid transparent;border-radius:0;padding:14px 0;color:#8a8a90}
+    button.tab:hover{background:none;color:#fff}
+    button.tab.on{color:#fff;border-bottom-color:#fff}
+    .prog{display:flex;align-items:baseline;gap:14px;margin:28px 0 12px}
+    .prog .n{font-size:96px;line-height:.95;letter-spacing:1.6px}
+    .prog .of{font-size:40px;color:#8a8a90}
+    .prog .cap{margin-left:auto}
+    .bar{height:3px;background:#3a3a3f}
+    .bar i{display:block;height:100%;background:#fff;transition:width .4s cubic-bezier(.2,.7,.2,1)}
+    .win{background:#fff;color:#000;padding:16px 22px;margin:18px 0 0;font-size:28px;letter-spacing:1.2px;animation:q 1.6s ease-in-out 3}
+    .ph{border-top:1px solid #3a3a3f;margin-top:32px;padding-top:24px}
+    .ph h2{display:flex;align-items:baseline;gap:16px;margin:0 0 12px;font-size:32px;letter-spacing:1.2px}
+    .num{color:#8a8a90}
+    .row{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #1c1c1f}
+    .t{flex:1;min-width:0;resize:none;overflow:hidden}
+    .row .t{border-bottom-color:transparent}
+    .row .t:focus{border-bottom-color:#3a3a3f}
+    input.o{width:200px;border:1px solid #3a3a3f;border-radius:32px;padding:11px 16px;text-align:center;font-size:12px;letter-spacing:.96px;text-transform:uppercase}
+    input.o:focus{border-color:#fff}
+    input.o.empty{border:1px dashed #fff;animation:q 1.6s ease-in-out infinite}
+    input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border:1px solid #fff;border-radius:4px;margin:0;cursor:pointer;display:grid;place-items:center;transition:background .15s}
+    input[type=checkbox]:hover{background:#3a3a3f}
+    input[type=checkbox]:checked{background:#fff}
+    input[type=checkbox]:checked::after{content:'\2713';color:#000;font-weight:900;font-size:15px;line-height:1}
+    .pop{animation:pop .35s}
+    @keyframes pop{50%{transform:scale(1.3)}}
+    .done .t{text-decoration:line-through;opacity:.4}
+    .add{display:flex;gap:14px;align-items:center;margin-top:14px}
+    .add input{flex:1}
+    .card{display:grid;grid-template-columns:72px 1fr;border:1px solid #3a3a3f;background:#0a0a0a;padding:22px 24px;margin:16px 0}
+    .card .num{font-size:48px;line-height:1;letter-spacing:1.2px}
+    .card .row{border:0;padding:14px 0 0}
+    .card .row .f{margin-left:auto}
+    textarea.w{width:100%;font-size:18px}
+    .card textarea.bil{width:100%;margin-top:12px;border:1px solid #3a3a3f;padding:12px 14px;background:#000;font-size:16px}
+    .hint{margin:22px 0 0}
+    footer{margin-top:56px;padding-top:18px;border-top:1px solid #3a3a3f}
+    @media(max-width:700px){body{padding:18px}.prog .n{font-size:64px}.row{flex-wrap:wrap}input.o{width:100%}.card{grid-template-columns:1fr}.prog .cap{display:none}}
+  </style>
+</head>
+<body>
+<main>
+  <div id="app"></div>
+  <footer class="cap">Page interne Maison Quasar · ne pas diffuser en dehors de l'équipe · non référencée</footer>
+</main>
+<script>
+/* Synchronisation d'équipe : URL du déploiement Google Apps Script (voir la fiche d'installation).
+   Tant que SYNC_URL est vide, l'état reste dans le navigateur de chacun. */
+var SYNC_URL = "";
+var TOKEN = "8TqqeEgLLI6atzLMYgQG-bAO";
+var KEY = "mq-c19-playbook-v1";
+
+var P=['Avant J-14','J-14','Pendant les 2 semaines',"Dernière semaine, jusqu'au jour J"],tab=0,tm,pop='',dirty=false,stat='';
+var T=[[0,"Affiche de l'édition"],[0,"Event Shotgun avec affiche 1920 × 1080 (Gemini si pas le temps ; vidéo dès qu'on en a une)"],[0,"Liens de tracking : friends, mq-website, ig-bio, ig-story"],[0,"Préparer réels + vidéos carrousel"],[1,"Post affiche + carrousel vidéo de chaque DJ (1080 × 1350)"],[2,"Ajouter les artistes sur l'event Shotgun au fur et à mesure (plus de notifications push)"],[2,"Story au moins tous les 2 jours, en taguant MQ + artistes, avec le lien ig-story"],[2,"Google Sheet des participants amenés par les membres MQ, à relancer avec le lien friends"],[2,"Si nouveaux DJs : poster leurs live sessions du studio, idéalement la semaine avant"],[3,"Un reel en collab avec chaque artiste (1080 × 1920) avec le template d'annonce, idéalement un par jour jusqu'au jour J"]];
+var I=["Interview du public : capsule à fort impact, matériel déjà là, montage potentiellement facile","Reels d'essai à partir des DJ sets, des aftermovies existants et des futures interviews","Meta Ads sur ces mêmes contenus, optimisées notoriété, ciblées sur le public qui sort à Paris","Caméra 360 sur les DJ sets : seule façon d'avoir de bonnes images des sets et du public"];
+var X=[["Merch en début de soirée","Sans succès, mais sur une édition très mauvaise aux conditions compliquées : à réessayer dans de meilleures conditions."],["Ticket boisson payant sur Shotgun (6,50 € pour 2 boissons avant 22h)","Bilan à faire après la soirée du 11/12 : arrivées avant 22h (boisson vs gratuits), no-show des gratuits, écart 6,50 / 6,80 €, comparaison avec les éditions passées."],["GoPro (projecteur, platine, arche du 2e bar)","Luminosité, trop éloignée pour la charger et la contrôler, il faut quelqu'un dessus."],["Enregistrement des sets sur clé USB","B2B et changements de DJ compliquent ; on peut perdre un ou deux sons, et il faut quelqu'un pour la logistique."],["Instagram sponsorisé","Visibilité, mais impact sur l'affluence impossible à mesurer. Meta Ads : 50 événements en 7 jours minimum pour sortir de l'apprentissage, donc impossible sur les billets payants ; cookies à accepter (contournable via le site MQ)."],["Vidéo par un cadreur (Xavier)","Très belles images possibles, mais dé-rush et montage pénibles s'il ne monte pas lui-même."],["Éditions collab avec un autre collectif","Que du positif pour l'instant, bilan après la première salve."]];
+function seed(){return{ed:'',_ts:0,tasks:T.map((a,i)=>({id:'t'+i,p:a[0],t:a[1],d:0,o:''})),ideas:I.map((s,i)=>({id:'i'+i,t:s,o:''})),tried:X.map((a,i)=>({id:'x'+i,t:a[0],b:a[1],e:''}))}}
+function loadLocal(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+var D=Object.assign(seed(),loadLocal()||{});
+
+function hhmm(){var d=new Date();return d.toTimeString().slice(0,5)}
+function setS(s){stat=s;var e=document.getElementById('st');if(e)e.textContent=s}
+function save(){dirty=true;D._ts=Date.now();persist();clearTimeout(tm);tm=setTimeout(push,700);setS('Enregistrement…')}
+function push(){
+  if(!SYNC_URL){dirty=false;setS('Enregistré sur cet appareil');return}
+  fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:TOKEN,data:D})})
+    .then(r=>r.json()).then(r=>{if(r.ok){dirty=false;setS('Synchronisé '+hhmm())}else setS('Erreur de synchronisation')})
+    .catch(()=>setS('Hors ligne : enregistré sur cet appareil'))
+}
+function editing(){var a=document.activeElement;return a&&(a.tagName=='INPUT'||a.tagName=='TEXTAREA')}
+function pull(){
+  if(!SYNC_URL||dirty)return;
+  fetch(SYNC_URL+'?t='+encodeURIComponent(TOKEN)).then(r=>r.json()).then(r=>{
+    if(!r.ok){setS('Erreur de synchronisation');return}
+    if(!r.data){push();return}
+    if((r.data._ts||0)>(D._ts||0)&&!editing()){D=Object.assign(seed(),r.data);persist();render()}
+    setS('Synchronisé '+hhmm())
+  }).catch(()=>setS('Hors ligne : enregistré sur cet appareil'))
+}
+
+function pad(n){return String(n).padStart(2,'0')}
+function uid(){return 'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function E(t,a,k){var e=document.createElement(t);Object.assign(e,a||{});(k||[]).forEach(c=>e.append(c));return e}
+function inp(o,k,ph,cl,ta){var e=E(ta?'textarea':'input',{placeholder:ph,className:cl,value:o[k]||'',oninput(){o[k]=this.value;save();if(k=='o')this.classList.toggle('empty',!this.value)}});if(ta)e.rows=2;else e.type='text';if(k=='o'&&!o[k])e.classList.add('empty');return e}
+function btn(l,f,c){return E('button',{type:'button',textContent:l,onclick:f,className:c||''})}
+function add(ph,f){var i=E('input',{type:'text',placeholder:ph});var go=()=>{if(i.value.trim()){f(i.value.trim());render()}};i.onkeydown=e=>{if(e.key=='Enter')go()};return E('div',{className:'add'},[i,btn('+ Ajouter',go)])}
+function del(a,o){return btn('×',()=>{D[a]=D[a].filter(x=>x!==o);save();render()},'x')}
+function v0(){var n=D.tasks.length,d=D.tasks.filter(t=>t.d).length,w=E('div');
+  w.append(E('div',{className:'prog'},[E('span',{className:'disp n',textContent:pad(d)}),E('span',{className:'disp of',textContent:'/ '+pad(n)}),E('span',{className:'cap',textContent:(n?Math.round(100*d/n):0)+' % fait'})]),E('div',{className:'bar'},[E('i',{style:'width:'+(n?100*d/n:0)+'%'})]));
+  if(n&&d==n)w.append(E('div',{className:'win disp',textContent:'Tout est bouclé — la soirée peut commencer'}));
+  P.forEach((p,pi)=>{var c=E('section',{className:'ph'},[E('h2',{className:'disp'},[E('span',{className:'num',textContent:pad(pi+1)}),p])]);
+    D.tasks.filter(t=>t.p==pi).forEach(t=>c.append(E('div',{className:'row'+(t.d?' done':'')},[E('input',{type:'checkbox',checked:!!t.d,className:pop==t.id?'pop':'',onchange(){t.d=this.checked?1:0;pop=t.d?t.id:'';save();render()}}),inp(t,'t','Tâche','t',1),inp(t,'o','À désigner','o'),del('tasks',t)])));
+    c.append(add('Ajouter une tâche à cette étape',v=>{D.tasks.push({id:uid(),p:pi,t:v,d:0,o:''});save()}));w.append(c)});return w}
+function v1(){var w=E('div');w.append(E('div',{className:'cap hint',textContent:'Les idées sans responsable clignotent : à attribuer.'}));
+  D.ideas.forEach((i,k)=>w.append(E('div',{className:'card'},[E('span',{className:'num disp',textContent:pad(k+1)}),E('div',{},[inp(i,'t','Idée','w',1),E('div',{className:'row'},[inp(i,'o','À désigner','o'),btn('Testée : ajouter le bilan',()=>{D.ideas=D.ideas.filter(x=>x!==i);D.tried.unshift({id:uid(),t:i.t,b:'',e:D.ed});tab=2;save();render()},'f'),del('ideas',i)])])])));
+  w.append(add('Nouvelle idée à tenter',v=>{D.ideas.push({id:uid(),t:v,o:''});save()}));return w}
+function v2(){var w=E('div');w.append(E('div',{className:'hint'},[add('Nouvel essai à enregistrer',v=>{D.tried.unshift({id:uid(),t:v,b:'',e:D.ed});save()})]));
+  D.tried.forEach((x,k)=>w.append(E('div',{className:'card'},[E('span',{className:'num disp',textContent:pad(k+1)}),E('div',{},[inp(x,'t','Essai','w',1),E('textarea',{className:'bil',rows:3,value:x.b||'',placeholder:'Bilan : résultat, limites, à garder ou non ?',oninput(){x.b=this.value;save()}}),E('div',{className:'row'},[inp(x,'e','Édition (ex. #9)','o'),btn('À retenter',()=>{D.tried=D.tried.filter(y=>y!==x);D.ideas.push({id:uid(),t:x.t,o:''});save();render()},'f'),del('tried',x)])])])));return w}
+function render(){var a=document.getElementById('app');a.innerHTML='';
+  var nb=btn('Nouvelle édition : tout décocher',function(){if(!this.k){this.k=1;this.textContent='Confirmer ?';this.classList.add('f');return}D.tasks.forEach(t=>t.d=0);D.ed='';save();render()});
+  a.append(E('div',{className:'eyebrow'},[E('i',{className:'dot'}),E('span',{textContent:'Playbook · Soirées Cuisine19'}),E('span',{className:'st',id:'st',textContent:stat})]),
+    E('div',{className:'top'},[inp(D,'ed','Édition en cours','big'),nb]),
+    E('div',{className:'tabs'},['Checklist','À tenter '+pad(D.ideas.length),'Déjà tenté '+pad(D.tried.length)].map((l,i)=>btn(l,()=>{tab=i;render()},'tab'+(i==tab?' on':'')))),
+    [v0,v1,v2][tab]())}
+render();
+if(SYNC_URL){pull();setInterval(pull,20000)}else setS('Enregistré sur cet appareil');
+</script>
+</body>
+</html>
