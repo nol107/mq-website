@@ -70,7 +70,7 @@
     .card textarea.bil{width:100%;margin-top:12px;border:1px solid #3a3a3f;padding:12px 14px;background:#000;font-size:16px}
     .hint{margin:22px 0 0}
     footer{margin-top:56px;padding-top:18px;border-top:1px solid #3a3a3f}
-    @media(max-width:700px){body{padding:18px}.prog .n{font-size:64px}.row{flex-wrap:wrap}input.o{width:100%}.card{grid-template-columns:1fr}.prog .cap{display:none}}
+    @media(max-width:700px){body{padding:18px}.prog .n{font-size:64px}.ph h2{font-size:26px}.row{flex-wrap:wrap;gap:10px 12px}.row .t{flex:1 1 calc(100% - 44px)}.row input.o{width:auto;flex:1 1 140px}.top button{flex:1 1 100%}.add{flex-wrap:wrap}.card{grid-template-columns:1fr}.prog .cap{display:none}}
   </style>
 </head>
 <body>
@@ -118,10 +118,12 @@ function pull(){
   }).catch(()=>setS('Hors ligne : enregistré sur cet appareil'))
 }
 
+function fit(){document.querySelectorAll('textarea').forEach(function(t){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'})}
+window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 function pad(n){return String(n).padStart(2,'0')}
 function uid(){return 'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
 function E(t,a,k){var e=document.createElement(t);Object.assign(e,a||{});(k||[]).forEach(c=>e.append(c));return e}
-function inp(o,k,ph,cl,ta){var e=E(ta?'textarea':'input',{placeholder:ph,className:cl,value:o[k]||'',oninput(){o[k]=this.value;save();if(k=='o')this.classList.toggle('empty',!this.value)}});if(ta)e.rows=2;else e.type='text';if(k=='o'&&!o[k])e.classList.add('empty');return e}
+function inp(o,k,ph,cl,ta){var e=E(ta?'textarea':'input',{placeholder:ph,className:cl,value:o[k]||'',oninput(){o[k]=this.value;save();if(k=='o')this.classList.toggle('empty',!this.value);if(this.tagName=='TEXTAREA')fit()}});if(ta)e.rows=2;else e.type='text';if(k=='o'&&!o[k])e.classList.add('empty');return e}
 function btn(l,f,c){return E('button',{type:'button',textContent:l,onclick:f,className:c||''})}
 function add(ph,f){var i=E('input',{type:'text',placeholder:ph});var go=()=>{if(i.value.trim()){f(i.value.trim());render()}};i.onkeydown=e=>{if(e.key=='Enter')go()};return E('div',{className:'add'},[i,btn('+ Ajouter',go)])}
 function del(a,o){return btn('×',()=>{D[a]=D[a].filter(x=>x!==o);save();render()},'x')}
@@ -130,19 +132,19 @@ function v0(){var n=D.tasks.length,d=D.tasks.filter(t=>t.d).length,w=E('div');
   if(n&&d==n)w.append(E('div',{className:'win disp',textContent:'Tout est bouclé — la soirée peut commencer'}));
   P.forEach((p,pi)=>{var c=E('section',{className:'ph'},[E('h2',{className:'disp'},[E('span',{className:'num',textContent:pad(pi+1)}),p])]);
     D.tasks.filter(t=>t.p==pi).forEach(t=>c.append(E('div',{className:'row'+(t.d?' done':'')},[E('input',{type:'checkbox',checked:!!t.d,className:pop==t.id?'pop':'',onchange(){t.d=this.checked?1:0;pop=t.d?t.id:'';save();render()}}),inp(t,'t','Tâche','t',1),inp(t,'o','À désigner','o'),del('tasks',t)])));
-    c.append(add('Ajouter une tâche à cette étape',v=>{D.tasks.push({id:uid(),p:pi,t:v,d:0,o:''});save()}));w.append(c)});return w}
+    c.append(add('Ajouter une tâche',v=>{D.tasks.push({id:uid(),p:pi,t:v,d:0,o:''});save()}));w.append(c)});return w}
 function v1(){var w=E('div');w.append(E('div',{className:'cap hint',textContent:'Les idées sans responsable clignotent : à attribuer.'}));
   D.ideas.forEach((i,k)=>w.append(E('div',{className:'card'},[E('span',{className:'num disp',textContent:pad(k+1)}),E('div',{},[inp(i,'t','Idée','w',1),E('div',{className:'row'},[inp(i,'o','À désigner','o'),btn('Testée : ajouter le bilan',()=>{D.ideas=D.ideas.filter(x=>x!==i);D.tried.unshift({id:uid(),t:i.t,b:'',e:D.ed});tab=2;save();render()},'f'),del('ideas',i)])])])));
   w.append(add('Nouvelle idée à tenter',v=>{D.ideas.push({id:uid(),t:v,o:''});save()}));return w}
 function v2(){var w=E('div');w.append(E('div',{className:'hint'},[add('Nouvel essai à enregistrer',v=>{D.tried.unshift({id:uid(),t:v,b:'',e:D.ed});save()})]));
-  D.tried.forEach((x,k)=>w.append(E('div',{className:'card'},[E('span',{className:'num disp',textContent:pad(k+1)}),E('div',{},[inp(x,'t','Essai','w',1),E('textarea',{className:'bil',rows:3,value:x.b||'',placeholder:'Bilan : résultat, limites, à garder ou non ?',oninput(){x.b=this.value;save()}}),E('div',{className:'row'},[inp(x,'e','Édition (ex. #9)','o'),btn('À retenter',()=>{D.tried=D.tried.filter(y=>y!==x);D.ideas.push({id:uid(),t:x.t,o:''});save();render()},'f'),del('tried',x)])])])));return w}
+  D.tried.forEach((x,k)=>w.append(E('div',{className:'card'},[E('span',{className:'num disp',textContent:pad(k+1)}),E('div',{},[inp(x,'t','Essai','w',1),E('textarea',{className:'bil',rows:3,value:x.b||'',placeholder:'Bilan : résultat, limites, à garder ou non ?',oninput(){x.b=this.value;save();fit()}}),E('div',{className:'row'},[inp(x,'e','Édition (ex. #9)','o'),btn('À retenter',()=>{D.tried=D.tried.filter(y=>y!==x);D.ideas.push({id:uid(),t:x.t,o:''});save();render()},'f'),del('tried',x)])])])));return w}
 function render(){var a=document.getElementById('app');a.innerHTML='';
   var nb=btn('Nouvelle édition : tout décocher',function(){if(!this.k){this.k=1;this.textContent='Confirmer ?';this.classList.add('f');return}D.tasks.forEach(t=>t.d=0);D.ed='';save();render()});
   var sv=btn('Sauvegarder les changements',push,dirty?'f':'');sv.id='sv';sv.disabled=!dirty;sv.style.opacity=dirty?1:.35;
   a.append(E('div',{className:'eyebrow'},[E('i',{className:'dot'}),E('span',{textContent:'Playbook · Soirées Cuisine19'}),E('span',{className:'st',id:'st',textContent:dirty?'Modifications non sauvegardées':stat})]),
     E('div',{className:'top'},[inp(D,'ed','Édition en cours','big'),sv,nb]),
     E('div',{className:'tabs'},['Checklist','À tenter '+pad(D.ideas.length),'Déjà tenté '+pad(D.tried.length)].map((l,i)=>btn(l,()=>{tab=i;render()},'tab'+(i==tab?' on':'')))),
-    [v0,v1,v2][tab]())}
+    [v0,v1,v2][tab]());fit()}
 render();
 if(SYNC_URL){pull();setInterval(pull,20000)}else setS('Enregistré sur cet appareil');
 </script>
