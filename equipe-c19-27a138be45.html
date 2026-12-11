@@ -85,7 +85,8 @@ var SYNC_URL = "https://script.google.com/macros/s/AKfycbwnedPYuz7AoxIMw9P7bENR1
 var TOKEN = "8TqqeEgLLI6atzLMYgQG-bAO";
 var KEY = "mq-c19-playbook-v1";
 
-var P=['Avant J-14','J-14','Pendant les 2 semaines',"Dernière semaine, jusqu'au jour J"],tab=0,tm,pop='',dirty=false,stat='';
+var DK=KEY+'-dirty';
+var P=['Avant J-14','J-14','Pendant les 2 semaines',"Dernière semaine, jusqu'au jour J"],tab=0,tm,pop='',dirty=false,stat='';try{dirty=localStorage.getItem(DK)=='1'}catch(e){}
 var T=[[0,"Affiche de l'édition"],[0,"Event Shotgun avec affiche 1920 × 1080 (Gemini si pas le temps ; vidéo dès qu'on en a une)"],[0,"Liens de tracking : friends, mq-website, ig-bio, ig-story"],[0,"Préparer réels + vidéos carrousel"],[1,"Post affiche + carrousel vidéo de chaque DJ (1080 × 1350)"],[2,"Ajouter les artistes sur l'event Shotgun au fur et à mesure (plus de notifications push)"],[2,"Story au moins tous les 2 jours, en taguant MQ + artistes, avec le lien ig-story"],[2,"Google Sheet des participants amenés par les membres MQ, à relancer avec le lien friends"],[2,"Si nouveaux DJs : poster leurs live sessions du studio, idéalement la semaine avant"],[3,"Un reel en collab avec chaque artiste (1080 × 1920) avec le template d'annonce, idéalement un par jour jusqu'au jour J"]];
 var I=["Interview du public : capsule à fort impact, matériel déjà là, montage potentiellement facile","Reels d'essai à partir des DJ sets, des aftermovies existants et des futures interviews","Meta Ads sur ces mêmes contenus, optimisées notoriété, ciblées sur le public qui sort à Paris","Caméra 360 sur les DJ sets : seule façon d'avoir de bonnes images des sets et du public"];
 var X=[["Merch en début de soirée","Sans succès, mais sur une édition très mauvaise aux conditions compliquées : à réessayer dans de meilleures conditions."],["Ticket boisson payant sur Shotgun (6,50 € pour 2 boissons avant 22h)","Bilan à faire après la soirée du 11/12 : arrivées avant 22h (boisson vs gratuits), no-show des gratuits, écart 6,50 / 6,80 €, comparaison avec les éditions passées."],["GoPro (projecteur, platine, arche du 2e bar)","Luminosité, trop éloignée pour la charger et la contrôler, il faut quelqu'un dessus."],["Enregistrement des sets sur clé USB","B2B et changements de DJ compliquent ; on peut perdre un ou deux sons, et il faut quelqu'un pour la logistique."],["Instagram sponsorisé","Visibilité, mais impact sur l'affluence impossible à mesurer. Meta Ads : 50 événements en 7 jours minimum pour sortir de l'apprentissage, donc impossible sur les billets payants ; cookies à accepter (contournable via le site MQ)."],["Vidéo par un cadreur (Xavier)","Très belles images possibles, mais dé-rush et montage pénibles s'il ne monte pas lui-même."],["Éditions collab avec un autre collectif","Que du positif pour l'instant, bilan après la première salve."]];
@@ -96,19 +97,22 @@ var D=Object.assign(seed(),loadLocal()||{});
 
 function hhmm(){var d=new Date();return d.toTimeString().slice(0,5)}
 function setS(s){stat=s;var e=document.getElementById('st');if(e)e.textContent=s}
-function save(){dirty=true;D._ts=Date.now();persist();clearTimeout(tm);tm=setTimeout(push,700);setS('Enregistrement…')}
+function mark(d){dirty=d;try{localStorage.setItem(DK,d?'1':'0')}catch(e){}var b=document.getElementById('sv');if(b){b.classList.toggle('f',d);b.disabled=!d;b.style.opacity=d?1:.35;b.style.cursor=d?'pointer':'default'}}
+function save(){mark(true);D._ts=Date.now();persist();setS('Modifications non sauvegardées')}
+window.addEventListener('beforeunload',function(e){if(dirty&&SYNC_URL){e.preventDefault();e.returnValue=''}});
 function push(){
-  if(!SYNC_URL){dirty=false;setS('Enregistré sur cet appareil');return}
+  if(!SYNC_URL){mark(false);setS('Enregistré sur cet appareil');return}
+  setS('Envoi…');
   fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:TOKEN,data:D})})
-    .then(r=>r.json()).then(r=>{if(r.ok){dirty=false;setS('Synchronisé '+hhmm())}else setS('Erreur de synchronisation')})
-    .catch(()=>setS('Hors ligne : enregistré sur cet appareil'))
+    .then(r=>r.json()).then(r=>{if(r.ok){mark(false);setS('Sauvegardé '+hhmm())}else setS('Erreur de synchronisation : modifications gardées sur cet appareil')})
+    .catch(()=>setS('Hors ligne : modifications gardées sur cet appareil, réessayez'))
 }
 function editing(){var a=document.activeElement;return a&&(a.tagName=='INPUT'||a.tagName=='TEXTAREA')}
 function pull(){
   if(!SYNC_URL||dirty)return;
   fetch(SYNC_URL+'?t='+encodeURIComponent(TOKEN)).then(r=>r.json()).then(r=>{
     if(!r.ok){setS('Erreur de synchronisation');return}
-    if(!r.data){push();return}
+    if(!r.data){if(!dirty)push();return}
     if((r.data._ts||0)>(D._ts||0)&&!editing()){D=Object.assign(seed(),r.data);persist();render()}
     setS('Synchronisé '+hhmm())
   }).catch(()=>setS('Hors ligne : enregistré sur cet appareil'))
@@ -134,8 +138,9 @@ function v2(){var w=E('div');w.append(E('div',{className:'hint'},[add('Nouvel es
   D.tried.forEach((x,k)=>w.append(E('div',{className:'card'},[E('span',{className:'num disp',textContent:pad(k+1)}),E('div',{},[inp(x,'t','Essai','w',1),E('textarea',{className:'bil',rows:3,value:x.b||'',placeholder:'Bilan : résultat, limites, à garder ou non ?',oninput(){x.b=this.value;save()}}),E('div',{className:'row'},[inp(x,'e','Édition (ex. #9)','o'),btn('À retenter',()=>{D.tried=D.tried.filter(y=>y!==x);D.ideas.push({id:uid(),t:x.t,o:''});save();render()},'f'),del('tried',x)])])])));return w}
 function render(){var a=document.getElementById('app');a.innerHTML='';
   var nb=btn('Nouvelle édition : tout décocher',function(){if(!this.k){this.k=1;this.textContent='Confirmer ?';this.classList.add('f');return}D.tasks.forEach(t=>t.d=0);D.ed='';save();render()});
-  a.append(E('div',{className:'eyebrow'},[E('i',{className:'dot'}),E('span',{textContent:'Playbook · Soirées Cuisine19'}),E('span',{className:'st',id:'st',textContent:stat})]),
-    E('div',{className:'top'},[inp(D,'ed','Édition en cours','big'),nb]),
+  var sv=btn('Sauvegarder les changements',push,dirty?'f':'');sv.id='sv';sv.disabled=!dirty;sv.style.opacity=dirty?1:.35;
+  a.append(E('div',{className:'eyebrow'},[E('i',{className:'dot'}),E('span',{textContent:'Playbook · Soirées Cuisine19'}),E('span',{className:'st',id:'st',textContent:dirty?'Modifications non sauvegardées':stat})]),
+    E('div',{className:'top'},[inp(D,'ed','Édition en cours','big'),sv,nb]),
     E('div',{className:'tabs'},['Checklist','À tenter '+pad(D.ideas.length),'Déjà tenté '+pad(D.tried.length)].map((l,i)=>btn(l,()=>{tab=i;render()},'tab'+(i==tab?' on':'')))),
     [v0,v1,v2][tab]())}
 render();
